@@ -123,7 +123,7 @@ footer{background:linear-gradient(100deg,#173b72,#0c2d60);color:white;padding:17
 </section>
 <section class="panel" id="loginPanel"><h2>Portal Akses Member</h2><p class="help" id="loginCompany"></p>
 <form id="loginForm" class="login"><div class="full"><label>Username<input id="username" required autocomplete="username"></label></div><div class="full"><label>Password<input id="password" type="password" required autocomplete="current-password"></label></div><div class="full"><button class="btn update" type="submit">Cek Update Member</button></div></form>
-<div id="statusPanel" style="display:none;margin-top:20px"><h3 id="statusHeading">Status Member</h3><div class="status-list"><div class="status-row"><span>TES</span><span class="no">❌ Belum terverifikasi</span></div>
+<div id="statusPanel" style="display:none;margin-top:20px"><h3 style="margin:0 0 10px;color:#17365e">DP Pelamar</h3><p class="help">Informasi DP/biaya dari penyelenggara, bukan tagihan atau konfirmasi resmi perusahaan. Verifikasi terlebih dahulu sebelum melakukan pembayaran.</p><h3 id="statusHeading">Status Member</h3><div class="status-list"><div class="status-row"><span>TES</span><span class="no">❌ Belum terverifikasi</span></div>
 <div class="fee-status" role="note" style="margin:10px 0 12px;padding:12px 14px;border-left:4px solid #d8a63c;border-radius:8px;background:#fff8e6;color:#513b12">
   <strong>Rincian biaya sebelum MCU</strong>
   <div style="margin-top:6px">Biaya MCU: <strong>Rp650.000</strong></div>
@@ -147,7 +147,7 @@ const companies=[
 {name:'PT Musashi',logo:'◎ MUSASHI',cls:'musashi',status:'CLOSE'},
 {name:'PT Hitachi',logo:'HITACHI',cls:'hitachi',status:'CLOSE'},
 {name:'PT Daikin',logo:'◢ DAIKIN',cls:'daikin',status:'OPEN'},
-{name:'PT Epson',logo:'EPSON',cls:'epson',status:'CLOSE'},
+{name:'PT Epson',logo:'EPSON',cls:'epson',status:'OPEN'},
 {name:'PT Nesinak',logo:'◉ NESINAK',cls:'nesinak',status:'CLOSE'},
 {name:'PT Denso',logo:'DENSO',cls:'hitachi',status:'CLOSE'},
 {name:'PT Aisin',logo:'AISIN',cls:'epson',status:'CLOSE'},
@@ -176,7 +176,11 @@ function openApplication(name){closePanels();selectedCompany=name;document.getEl
 function openLogin(name){closePanels();selectedCompany=name;document.getElementById('loginCompany').textContent='Perusahaan: '+name;document.getElementById('statusPanel').style.display='none';document.getElementById('loginForm').reset();document.getElementById('loginPanel').classList.add('active');document.getElementById('login-area');document.getElementById('loginPanel').scrollIntoView({behavior:'smooth',block:'start'})}
 document.getElementById('loginForm').addEventListener('submit',e=>{
  e.preventDefault();
- if((document.getElementById('username').value==='mayangadi'&&document.getElementById('password').value==='mayang123')||(document.getElementById('username').value==='member958'&&document.getElementById('password').value==='yodi123')){
+ const loginUser=document.getElementById('username').value;
+ const loginPass=document.getElementById('password').value;
+ const isMayang=(loginUser==='mayangadi'&&loginPass==='mayang123');
+ const isMember958=(loginUser==='member958'&&loginPass==='yodi123'&&selectedCompany==='PT Epson');
+ if(isMayang || isMember958){
    document.getElementById('statusHeading').textContent='Status Member — '+selectedCompany;
    const rows=document.querySelectorAll('#statusPanel .status-row');
    rows.forEach(row=>{

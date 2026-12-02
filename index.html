@@ -193,11 +193,29 @@ document.getElementById('loginForm').addEventListener('submit',e=>{
        value.textContent='❌ Belum terverifikasi';
        value.className='no';
      }
+     if(label==='MCU' && loginUser==='mayangadi' && selectedCompany==='PT Denso'){
+       value.textContent='❌ Pending';
+       value.className='no';
+     }
    });
    document.getElementById('statusPanel').style.display='block';
  }else alert('Username atau password tidak sesuai, atau akses belum tersedia untuk perusahaan ini.')
 });
-document.getElementById('applyForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const get=n=>f.elements[n].value.trim();const body=['Pengajuan lamaran - '+selectedCompany,'','Nama: '+get('nama'),'NIK: '+get('nik'),'Email: '+get('email'),'No. HP: '+get('hp'),'TTL: '+get('ttl'),'TB: '+get('tb')+' cm','BB: '+get('bb')+' kg','Pendidikan: '+get('pendidikan'),'Pengalaman: '+get('pengalaman'),'','Catatan: CV perlu dilampirkan secara manual.'].join('\n');document.getElementById('emailResult').style.display='block';document.getElementById('emailResult').textContent='Draf email akan dibuka. Lampirkan CV secara manual lalu tekan Kirim.';location.href='mailto:okiyayasan@gmail.com?subject='+encodeURIComponent('Pengajuan Lamaran - '+selectedCompany)+'&body='+encodeURIComponent(body)});
+// Pulihkan data formulir yang sebelumnya disimpan pada browser ini.
+try {
+ const saved=JSON.parse(localStorage.getItem('madwika_lamaran')||'{}');
+ Object.entries(saved).forEach(([name,value])=>{const field=document.querySelector('#applyForm [name="'+name+'"]');if(field&&field.type!=='file')field.value=value;});
+} catch(err) {}
+document.getElementById('applyForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=e.currentTarget, saved={};
+ [...f.elements].forEach(field=>{if(field.name&&field.type!=='file')saved[field.name]=field.value;});
+ try { localStorage.setItem('madwika_lamaran',JSON.stringify(saved)); } catch(err) {}
+ const result=document.getElementById('emailResult');
+ result.style.display='block';
+ result.textContent='Lamaran sukses!';
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+});
 
 document.getElementById('accessForm').addEventListener('submit', function(e){
   e.preventDefault();
